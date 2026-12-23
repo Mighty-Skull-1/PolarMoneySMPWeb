@@ -75,7 +75,7 @@ export const Season2Hero: React.FC<{ staff?: StaffMember[] }> = ({ staff }) => {
           <p className="mt-2 text-lg sm:text-2xl font-black tracking-[0.5em] text-sky-300 pl-[0.5em]">SEASON 2</p>
           <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-slate-300">
             Season 1 is over and <strong className="text-purple-300">Team Purple</strong> took the crown. Season 2 brings a new name, a new tier
-            list and a new draft. The tiers are being revealed one at a time.
+            list and a new draft. The draft is done and the teams are set.
           </p>
         </div>
 

@@ -36,11 +36,20 @@ export const SEASON2_BIDDING_AT: string | null = '2026-11-27T17:00:00Z';
 
 /**
  * When the Season 2 server opens. 28 December 2026 (GMT, so 'Z').
- * The start time isn't fixed yet, so this is midnight that day and the site says "start time TBA".
- * When the time is known, put it here (e.g. '2026-12-28T19:00:00Z') and set SEASON2_START_TIME_KNOWN to true.
+ * Monday 28 December, 5pm UK / 6pm CET.
  */
-export const SEASON2_START_AT: string | null = '2026-12-28T00:00:00Z';
-export const SEASON2_START_TIME_KNOWN = false;
+export const SEASON2_START_AT: string | null = '2026-12-28T17:00:00Z';
+export const SEASON2_START_TIME_KNOWN = true;
+
+/** The 5 play days, split around New Year. The server is closed on the break days. */
+export const SEASON2_SCHEDULE: { label: string; date: string; note: string; kind: 'play' | 'break' | 'finale' }[] = [
+  { label: 'Day 1', date: 'Mon 28 Dec', note: 'Launch · 6pm CET', kind: 'play' },
+  { label: 'Day 2', date: 'Tue 29 Dec', note: 'Server open', kind: 'play' },
+  { label: 'Day 3', date: 'Wed 30 Dec', note: 'Server open', kind: 'play' },
+  { label: 'Break', date: 'Thu 31 Dec & Fri 1 Jan', note: 'Server closed for New Year', kind: 'break' },
+  { label: 'Day 4', date: 'Sat 2 Jan', note: 'Server open', kind: 'play' },
+  { label: 'Day 5', date: 'Sun 3 Jan', note: 'Final day · Team Deathmatch', kind: 'finale' },
+];
 
 /** What's changed since Season 1. */
 export const SEASON2_CHANGES: { title: string; detail: string }[] = [

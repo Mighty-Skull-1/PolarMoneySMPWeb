@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Gavel, CalendarClock, Rocket } from 'lucide-react';
-import { SEASON2_BIDDING_AT, SEASON2_START_AT, SEASON2_START_TIME_KNOWN } from '../data/season2';
+import { SEASON2_BIDDING_AT, SEASON2_SCHEDULE, SEASON2_START_AT, SEASON2_START_TIME_KNOWN } from '../data/season2';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -57,7 +57,7 @@ export const BiddingCountdown: React.FC = () => {
   const title = isBid
     ? (live ? 'BIDDING IS LIVE' : 'BIDDING STARTS IN')
     : (live ? 'SEASON 2 IS LIVE' : 'SEASON 2 STARTS IN');
-  const zones = main.key === 'bid' && main.at !== null ? ukAndCet(main.at) : null;
+  const zones = main.at !== null && main.withTime ? ukAndCet(main.at) : null;
   const when = zones ? zones.day : main.at === null
     ? 'Date coming soon. Keep an eye on the Discord.'
     : fmt(main.at, main.withTime) + (main.withTime ? '' : ' · start time TBA');
@@ -87,6 +87,29 @@ export const BiddingCountdown: React.FC = () => {
         <CalendarClock className="w-4 h-4 text-amber-300 flex-none" /> {when}
       </p>
       {zones && <p className="relative mt-1 text-sm text-slate-300">{zones.times}</p>}
+      {!isBid && (
+        <div className="relative mt-6 text-left">
+          <p className="text-center text-[11px] font-bold tracking-[0.25em] uppercase text-slate-400">Season 2 schedule</p>
+          <ol className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            {SEASON2_SCHEDULE.map((d) => (
+              <li
+                key={d.label}
+                className={`rounded-xl px-3 py-2.5 border ${
+                  d.kind === 'break'
+                    ? 'border-slate-600/40 bg-slate-800/30'
+                    : d.kind === 'finale'
+                      ? 'border-amber-400/50 bg-amber-400/10'
+                      : 'border-sky-400/20 bg-[#04101f]'
+                }`}
+              >
+                <p className={`text-xs font-black uppercase tracking-wider ${d.kind === 'break' ? 'text-slate-400' : d.kind === 'finale' ? 'text-amber-300' : 'text-sky-300'}`}>{d.label}</p>
+                <p className="mt-0.5 text-sm font-bold text-white">{d.date}</p>
+                <p className="mt-0.5 text-[11px] text-slate-400 leading-snug">{d.note}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
       {otherLine && (
         <p className="relative mt-2 text-xs sm:text-sm text-slate-400 flex items-center justify-center gap-1.5">
           {other.key === 'bid' ? <Gavel className="w-3.5 h-3.5 flex-none" /> : <Rocket className="w-3.5 h-3.5 flex-none" />} {otherLine}
