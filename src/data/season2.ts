@@ -48,7 +48,7 @@ export const SEASON2_SCHEDULE: { label: string; date: string; note: string; kind
   { label: 'Day 3', date: 'Wed 30 Dec', note: 'Server open', kind: 'play' },
   { label: 'Break', date: 'Thu 31 Dec & Fri 1 Jan', note: 'Server closed for New Year', kind: 'break' },
   { label: 'Day 4', date: 'Sat 2 Jan', note: 'Server open', kind: 'play' },
-  { label: 'Day 5', date: 'Sun 3 Jan', note: 'Final day · Team Deathmatch', kind: 'finale' },
+  { label: 'Day 5', date: 'Sun 3 Jan', note: 'Final day', kind: 'finale' },
 ];
 
 /** What's changed since Season 1. */
