@@ -21,7 +21,10 @@ export const SEASON2_TIERS: Record<Season2Tier, string[]> = {
  * Substitutes: players who can step in for anyone, whatever their tier.
  * Leave empty to show "Revealing soon" until the list is confirmed.
  */
-export const SEASON2_SUBS: string[] = ['AuroraTiles', 'Vryqs'];
+export const SEASON2_SUBS: string[] = [
+  'AuroraTiles', 'Vryqs', 'tqqm_', 'Z3erks',
+  'Koradl', 'Mistizy', 'AmeerSabti', 'Isthistoast',
+];
 
 /** A tier that's still being revealed one player at a time (shows a "more coming" slot). */
 export const SEASON2_TIER_IN_PROGRESS: Season2Tier | null = null;
