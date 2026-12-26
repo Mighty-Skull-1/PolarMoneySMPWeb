@@ -17,23 +17,26 @@ interface ServerRule {
 
 // Keep in sync with the "Server Rules" list in public/guide.html.
 const SERVER_RULES: ServerRule[] = [
-  { title: 'Banned mods, packs and clients', detail: "No minimaps, world maps, Freecam, X-ray packs or X-ray mods. No hacked clients or any mod that gives you an unfair advantage. If you're unsure about a mod, ask an admin first." },
-  { title: 'No stream sniping', detail: "Do not use anyone's stream to find or track them. Even being suspected of stream sniping can get your team fined, so take this seriously." },
-  { title: 'No TNT traps or TNT in PvP', detail: 'TNT cannot be used to trap players or as a weapon in fights.' },
-  { title: 'Use common sense', detail: "No loopholes and no exploits. If it feels like it breaks the spirit of the game, don't do it." },
-  { title: 'No cross-team cheating', detail: 'Teams working together unfairly or helping another team cheat will be fined.' },
-  { title: 'Deathmatch: no focusing one team', detail: 'In the Team Deathmatch you can fight whoever you want, but you cannot target one team for the whole deathmatch. Doing it gets a fine.' },
-  { title: 'No F3 pie chart', detail: 'Using the F3 debug pie chart to find chests, bases or anything else is not allowed. If you are found using it, you will get a fine.' },
-  { title: 'No draining' },
-  { title: 'No ice or sponges', detail: 'Ice and sponges cannot be used.' },
-  { title: 'No debuffs', detail: 'Do not use debuff potions or effects on other players.' },
+  { title: 'No unfair advantages', detail: "No health indicators, player trackers, minimaps, world maps, Freecam, X-ray packs, X-ray mods or hacked clients. If you're unsure whether a mod is allowed, ask an admin before you launch your game with it. Using a mod that isn't approved gets a fine." },
+  { title: 'No stream sniping', detail: 'Stream sniping is strictly not allowed. Take this rule seriously. Suspected cases may be reviewed.' },
+  { title: 'No TNT traps', detail: 'TNT traps are not allowed. Use common sense in PvP. No loopholing or exploiting game mechanics.' },
+  { title: 'No targeting teams', detail: "You can't go after one other team on purpose. Don't try to loophole this rule." },
+  { title: 'No cross-teaming', detail: 'Working together with other teams is not allowed.' },
+  { title: 'No draining', detail: 'Draining is not allowed, but web draining is.' },
+  { title: 'Naked kills: once only', detail: "You can kill someone with no gear, but after that you can't kill them again until they're geared." },
+  { title: 'No ice or sponges' },
+  { title: 'No debuffs' },
   { title: 'No spectral arrows' },
-  { title: 'No Thorns', detail: 'The Thorns enchantment is not allowed.' },
-  { title: 'Naked kills: once only', detail: "You can kill someone with no gear, but after that you can't kill them again until they're geared up. Don't try to loophole this rule." },
+  { title: 'No Thorns' },
+  { title: 'No Punch I or Punch II' },
+  { title: 'No spawn camping after a raid', detail: "If you raid someone's base and they respawn there, you can't wait out their timer just to kill them again." },
+  { title: 'No high FOV to find bases or players', detail: "Don't turn your FOV up to spot bases or players." },
+  { title: 'No F3 + A' },
+  { title: 'No F3 pie chart', detail: 'Using the F3 debug pie chart to find chests, bases or anything else is not allowed.' },
   { title: '50-minute grace period', detail: 'You get 50 minutes of grace from the first time you log on, and again every time you die.' },
   { title: 'Lava is allowed', allowed: true },
   { title: 'AFK killing is allowed', allowed: true },
-  { title: 'Base griefing and stealing are allowed', detail: "You can grief other people's bases and steal from them.", allowed: true },
+  { title: 'Base griefing and stealing are allowed', detail: "You can grief and steal from other players' bases.", allowed: true },
 ];
 
 interface RulesGuideProps {
@@ -110,7 +113,7 @@ export const RulesGuide: React.FC<RulesGuideProps> = ({ banned }) => {
         <div>
           <div className="mb-4 p-4 rounded-xl bg-rose-950/30 border border-rose-900/50 text-sm text-rose-200 flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 mt-0.5 flex-none text-rose-400" />
-            <span><strong>Breaking a rule = a fine.</strong> Fines take a portion of your team&apos;s money, so one person breaking the rules costs the whole team.</span>
+            <span><strong>Breaking a rule = a fine.</strong> Fines take a portion of your team&apos;s money, so one person breaking the rules costs the whole team. Please follow all the rules.</span>
           </div>
           <ol className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {SERVER_RULES.map((rule, i) => (
