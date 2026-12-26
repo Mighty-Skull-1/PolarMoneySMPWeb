@@ -5,6 +5,8 @@
 export interface BannedEntry {
   name: string;
   detail?: string;
+  /** Item names (as the server sends them). If all of these are in the live list, this entry is hidden so nothing shows twice. */
+  items?: string[];
 }
 
 /** Client mods, texture packs and clients. */
@@ -21,8 +23,8 @@ export const BANNED_MODS: BannedEntry[] = [
 
 /** Items, enchants and effects banned by the rules, on top of the server's live list. */
 export const BANNED_ITEMS_BY_RULE: BannedEntry[] = [
-  { name: 'Ice and sponges' },
-  { name: 'Spectral arrows' },
+  { name: 'Ice and sponges', items: ['Ice', 'Sponge'] },
+  { name: 'Spectral arrows', items: ['Spectral Arrow'] },
   { name: 'Debuffs' },
   { name: 'Thorns' },
   { name: 'Punch I and Punch II' },

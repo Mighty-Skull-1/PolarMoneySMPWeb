@@ -47,6 +47,9 @@ interface RulesGuideProps {
 
 export const RulesGuide: React.FC<RulesGuideProps> = ({ banned }) => {
   const bannedList = banned ?? DEFAULT_BANNED;
+  // Rule-based bans that the server's own list doesn't already show.
+  const liveNames = new Set(bannedList.map((b) => b.name.toLowerCase()));
+  const extraBans = BANNED_ITEMS_BY_RULE.filter((b) => !b.items?.every((i) => liveNames.has(i.toLowerCase())));
   const [activeTab, setActiveTab] = useState<'rules' | 'banned' | 'events' | 'currencies'>('rules');
 
   return (
@@ -223,7 +226,7 @@ export const RulesGuide: React.FC<RulesGuideProps> = ({ banned }) => {
                   </div>
                 </li>
               ))}
-              {BANNED_ITEMS_BY_RULE.map((item) => (
+              {extraBans.map((item) => (
                 <li key={item.name} className="p-4 rounded-xl bg-rose-950/20 border border-rose-900/40 flex items-center gap-2.5">
                   <Ban className="w-4 h-4 flex-none text-rose-400" />
                   <h4 className="font-bold text-rose-300 text-sm">{item.name}</h4>

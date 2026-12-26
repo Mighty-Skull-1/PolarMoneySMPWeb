@@ -27,7 +27,7 @@ export const NTFY_TOPIC: string = env.VITE_NTFY_TOPIC || (DEV ? TEST_NTFY_TOPIC 
  */
 export const SIGNING_PUBLIC_KEY: string =
   env.VITE_SIGNING_PUBLIC_KEY ||
-  'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEhjc//y9paP2m3RIfKN+tBixsczONHYZ3FAEKYBWgyHEZRMCfLWukYYue6cZ8xXaj9qxRwRXRy4/xEvLLzXzWuA==';
+  'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEdrOgTvFAyVmoZIEmqs1xhvE7GqXF8Hkn9Cm2ZDpNA0SIL43OXQOOU8RtqGZiOlLciSElbRpMnby2H7gdF6QiMw==';
 
 /**
  * Admin password for the "Join Server" panel. Only a salted PBKDF2-SHA256 hash is stored here.
