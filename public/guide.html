@@ -246,7 +246,7 @@
     <h2>📜 Server Rules</h2>
     <p><strong>Breaking a rule = a fine.</strong> Fines take a portion of your team&#39;s money, so one person breaking the rules costs the whole team.</p>
     <ol>
-      <li><strong>No unfair advantages.</strong> No health indicators, player trackers, minimaps, world maps, Freecam, X-ray packs, X-ray mods or hacked clients. If you&#39;re unsure whether a mod is allowed, ask an admin before you launch your game with it. Using a mod that isn&#39;t approved gets a fine.</li>
+      <li><strong>No unfair advantages.</strong> No health indicators, player glow or outline mods, player trackers, minimaps, world maps, Freecam, X-ray packs, X-ray mods or hacked clients. If you&#39;re unsure whether a mod is allowed, ask an admin before you launch your game with it. Using a mod that isn&#39;t approved gets a fine.</li>
       <li><strong>No stream sniping.</strong> Stream sniping is strictly not allowed. Take this rule seriously. Suspected cases may be reviewed.</li>
       <li><strong>No TNT traps.</strong> TNT traps are not allowed. Use common sense in PvP. No loopholing or exploiting game mechanics.</li>
       <li><strong>No targeting teams.</strong> You can&#39;t go after one other team on purpose. Don&#39;t try to loophole this rule.</li>
@@ -267,6 +267,44 @@
       <li><strong>AFK killing is allowed.</strong></li>
       <li><strong>Base griefing and stealing are allowed.</strong> You can grief and steal from other players&#39; bases.</li>
     </ol>
+
+    <h2 id="banned" style="scroll-margin-top:80px">🚫 What&#39;s Banned</h2>
+    <p><strong>The server checks your mods when you join.</strong> If it finds a banned one, you get kicked until you remove it. Renaming the file doesn&#39;t hide it. Using a banned mod also gets your team a fine.</p>
+    <h3>🖥️ Mods and texture packs</h3>
+    <ul>
+      <li><strong>Minimaps.</strong> Xaero&#x27;s Minimap, JourneyMap, VoxelMap and any other minimap.</li>
+      <li><strong>World maps.</strong> Xaero&#x27;s World Map and any other map mod.</li>
+      <li><strong>Health indicators.</strong> Anything that shows another player&#x27;s health. Jade and WTHIT count too.</li>
+      <li><strong>Player glow and outlines.</strong> OuterLayerGlow, Player Highlighter, Entity Outliner, or any mod or pack that makes players glow or stand out.</li>
+      <li><strong>Player trackers.</strong> Anything that shows where other players are or who is nearby.</li>
+      <li><strong>Freecam.</strong> Any mod that moves your camera away from your player.</li>
+      <li><strong>X-ray mods and packs.</strong> Any mod or texture pack that lets you see through blocks.</li>
+      <li><strong>Hacked clients.</strong> All of them.</li>
+    </ul>
+    <p>Not sure if your mod is allowed? <strong>Ask an admin before you join.</strong></p>
+    <h3>🎒 Items, enchants and effects</h3>
+    <ul>
+      <li><strong>Ender Pearls.</strong></li>
+      <li><strong>Wind Charges.</strong></li>
+      <li><strong>Ice and sponges.</strong></li>
+      <li><strong>Spectral arrows.</strong></li>
+      <li><strong>Debuffs.</strong></li>
+      <li><strong>Thorns.</strong></li>
+      <li><strong>Punch I and Punch II.</strong></li>
+    </ul>
+    <h3>⚔️ Things you can&#39;t do</h3>
+    <ul>
+      <li><strong>F3 pie chart.</strong></li>
+      <li><strong>F3 + A.</strong></li>
+      <li><strong>High FOV to find bases or players.</strong></li>
+      <li><strong>Stream sniping.</strong></li>
+      <li><strong>Cross-teaming.</strong></li>
+      <li><strong>Targeting one team on purpose.</strong></li>
+      <li><strong>TNT traps.</strong></li>
+      <li><strong>Draining.</strong> Web draining is fine.</li>
+      <li><strong>Spawn camping after a raid.</strong></li>
+      <li><strong>Killing someone with no gear more than once.</strong></li>
+    </ul>
 
     <h2>🪙 The Two Currencies</h2>
     <table>
@@ -348,9 +386,10 @@
     <h3>1. 🚩 Capture Points <span class="s1-only" style="background:#0c4a6e;color:#bae6fd">NEW</span></h3>
     <div class="card">
         <p><strong>How it runs:</strong> there are 8 Capture Points around the map. Each day 5 of them open, <strong>2 at a time</strong> &mdash; when one is captured the next one unlocks. A boss bar shows every open point, who's holding it and the time left.</p>
-        <p><strong>Majority rule:</strong> each zone is a <strong>16 x 16 square</strong>. The team with the <strong>most players inside the zone</strong> makes progress. If two teams tie for most, the point is <strong>contested</strong> and frozen. Extra players protect your lead but don't speed the timer up. Only players physically inside the zone count.</p>
-        <p><strong>Capturing:</strong> hold the majority for <strong>12 minutes</strong> to <strong>capture</strong> it. A capture pays <strong>+75 Game Credits</strong> to the team's Captain.</p>
-        <p><strong>Stealing:</strong> if another team gets the majority, your progress drains away; once it hits zero they start their own. Normal PvP rules apply &mdash; kill or knock defenders out of the zone to break their majority.</p>
+        <p><strong>Majority rule:</strong> each zone is a <strong>16 x 16 square</strong>. The team with the <strong>most players inside the zone</strong> holds the point. Only players physically inside the zone count.</p>
+        <p><strong>Capturing:</strong> the timer runs for <strong>12 minutes</strong>. Whoever holds the point when it ends <strong>captures</strong> it. The timer keeps going even if the zone is empty or tied. If it&#39;s tied right at the end, it goes into <strong>overtime</strong> until one team has the most players. A capture pays <strong>+75 Game Credits</strong> to the team's Captain.</p>
+        <p><strong>More players = faster:</strong> 1 player takes 12 minutes, 2 take 8, 3 take 6, 4 take under 5, and 5 or more take 4.</p>
+        <p><strong>Stealing:</strong> if another team gets the most players in the zone, they take over and the timer <strong>carries on from where it was</strong>. It never goes back down. Normal PvP rules apply &mdash; kill or knock defenders out of the zone to break their majority.</p>
         <p><strong>Admins:</strong> <code>/cp set &lt;name&gt;</code> to save points, <code>/cp startday</code> to open the day's points.</p>
     </div>
 

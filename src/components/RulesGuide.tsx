@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { BannedItem } from '../types/tournament';
+import { BANNED_ACTIONS, BANNED_ITEMS_BY_RULE, BANNED_MODS } from '../data/banned';
 import { Ban, Compass, Gift, Target, Sparkles, AlertTriangle, ShieldCheck } from 'lucide-react';
 
 // Shown until the server sends its live list (matches the plugin's default banned-items.yml).
@@ -17,7 +18,7 @@ interface ServerRule {
 
 // Keep in sync with the "Server Rules" list in public/guide.html.
 const SERVER_RULES: ServerRule[] = [
-  { title: 'No unfair advantages', detail: "No health indicators, player trackers, minimaps, world maps, Freecam, X-ray packs, X-ray mods or hacked clients. If you're unsure whether a mod is allowed, ask an admin before you launch your game with it. Using a mod that isn't approved gets a fine." },
+  { title: 'No unfair advantages', detail: "No health indicators, player glow or outline mods, player trackers, minimaps, world maps, Freecam, X-ray packs, X-ray mods or hacked clients. If you're unsure whether a mod is allowed, ask an admin before you launch your game with it. Using a mod that isn't approved gets a fine." },
   { title: 'No stream sniping', detail: 'Stream sniping is strictly not allowed. Take this rule seriously. Suspected cases may be reviewed.' },
   { title: 'No TNT traps', detail: 'TNT traps are not allowed. Use common sense in PvP. No loopholing or exploiting game mechanics.' },
   { title: 'No targeting teams', detail: "You can't go after one other team on purpose. Don't try to loophole this rule." },
@@ -93,7 +94,7 @@ export const RulesGuide: React.FC<RulesGuideProps> = ({ banned }) => {
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            Banned Items
+            What&apos;s Banned
           </button>
           <button
             onClick={() => setActiveTab('events')}
@@ -176,32 +177,77 @@ export const RulesGuide: React.FC<RulesGuideProps> = ({ banned }) => {
         </div>
       )}
 
-      {/* Tab 2: Banned Items (live from the server: /banneditems) */}
+      {/* Tab 2: everything that's banned. Items at the top of the list come live from the server (/banneditems). */}
       {activeTab === 'banned' && (
-        bannedList.length === 0 ? (
-          <div className="p-4 rounded-xl bg-emerald-950/20 border border-emerald-900/40 text-sm text-emerald-200 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" /> No items are banned right now.
+        <div className="space-y-6">
+          <div className="p-4 rounded-xl bg-rose-950/30 border border-rose-900/50 text-sm text-rose-200 flex items-start gap-2">
+            <AlertTriangle className="w-4 h-4 mt-0.5 flex-none text-rose-400" />
+            <span>
+              <strong>The server checks your mods when you join.</strong> If it finds a banned one, you get kicked until you remove it. Renaming the file doesn&apos;t hide it. Using a banned mod also gets your team a fine.
+            </span>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {bannedList.map((item) => (
-              <div key={item.name} className="p-4 rounded-xl bg-rose-950/20 border border-rose-900/40">
-                <div className="flex items-center gap-2 mb-2">
-                  <Ban className="w-4 h-4 text-rose-400" />
+
+          <section>
+            <h3 className="font-black text-white text-sm mb-3">🖥️ Mods and texture packs</h3>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {BANNED_MODS.map((mod) => (
+                <li key={mod.name} className="p-4 rounded-xl bg-rose-950/20 border border-rose-900/40 flex gap-2.5">
+                  <Ban className="w-4 h-4 mt-0.5 flex-none text-rose-400" />
+                  <div>
+                    <h4 className="font-bold text-rose-300 text-sm">{mod.name}</h4>
+                    {mod.detail && <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{mod.detail}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-sm text-slate-200 flex items-start gap-2">
+              <ShieldCheck className="w-4 h-4 mt-0.5 flex-none text-emerald-400" />
+              <span>Not sure if your mod is allowed? <strong>Ask an admin before you join.</strong></span>
+            </p>
+          </section>
+
+          <section>
+            <h3 className="font-black text-white text-sm mb-3">🎒 Items, enchants and effects</h3>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {bannedList.map((item) => (
+                <li key={item.name} className="p-4 rounded-xl bg-rose-950/20 border border-rose-900/40 flex gap-2.5">
+                  <Ban className="w-4 h-4 mt-0.5 flex-none text-rose-400" />
+                  <div>
+                    <h4 className="font-bold text-rose-300 text-sm">{item.name}</h4>
+                    <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{item.reason || 'Not allowed in the tournament.'}</p>
+                    {item.alternative && (
+                      <p className="text-[11px] text-slate-400 mt-1">
+                        <span className="font-semibold text-slate-300">Use instead:</span> {item.alternative}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+              {BANNED_ITEMS_BY_RULE.map((item) => (
+                <li key={item.name} className="p-4 rounded-xl bg-rose-950/20 border border-rose-900/40 flex items-center gap-2.5">
+                  <Ban className="w-4 h-4 flex-none text-rose-400" />
                   <h4 className="font-bold text-rose-300 text-sm">{item.name}</h4>
-                </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  <strong>Banned:</strong> {item.reason || 'Not allowed in the tournament.'}
-                </p>
-                {item.alternative && (
-                  <p className="text-[11px] text-slate-400 mt-1.5">
-                    <span className="font-semibold text-slate-300">Use instead:</span> {item.alternative}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        )
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
+            <h3 className="font-black text-white text-sm mb-3">⚔️ Things you can&apos;t do</h3>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 p-4 rounded-xl bg-slate-950/60 border border-slate-800">
+              {BANNED_ACTIONS.map((action) => (
+                <li key={action.name} className="flex items-start gap-2 text-sm text-slate-200">
+                  <Ban className="w-3.5 h-3.5 mt-1 flex-none text-rose-400" />
+                  <span>
+                    {action.name}
+                    {action.detail && <span className="text-slate-400"> ({action.detail.replace(/\.$/, '')})</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-slate-400">The full rules, with what each one means, are in the Server Rules tab.</p>
+          </section>
+        </div>
       )}
 
       {/* Tab 3: Events */}
@@ -214,7 +260,7 @@ export const RulesGuide: React.FC<RulesGuideProps> = ({ banned }) => {
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">NEW</span>
             </div>
             <p className="text-xs text-slate-300 leading-relaxed">
-              There are 8 points around the map and 5 open each day, 2 at a time. Each zone is a <strong>16 x 16</strong> square. The team with the <strong>most players inside</strong> makes progress (a tie freezes it). Hold it for <strong>12 minutes</strong> to capture it for <strong>+75 credits</strong>. If another team gets the majority, your progress drains and they start their own. Only players inside the zone count; extra players don't make it faster.
+              There are 8 points around the map and 5 open each day, 2 at a time. Each zone is a <strong>16 x 16</strong> square. The team with the <strong>most players inside</strong> holds the point, and whoever holds it when the <strong>12-minute</strong> timer ends captures it for <strong>+75 credits</strong>. The timer only goes up: if another team takes over, it carries on from where it was. More teammates inside makes it faster (2 players take 8 minutes, 3 take 6, 5 or more take 4). If it&apos;s tied at the end, it goes to overtime.
             </p>
           </div>
 
