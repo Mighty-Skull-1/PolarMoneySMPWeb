@@ -3,10 +3,14 @@ import type { BannedItem } from '../types/tournament';
 import { BANNED_ACTIONS, BANNED_ITEMS_BY_RULE, BANNED_MODS } from '../data/banned';
 import { Ban, Compass, Gift, Target, Sparkles, AlertTriangle, ShieldCheck } from 'lucide-react';
 
-// Shown until the server sends its live list (matches the plugin's default banned-items.yml).
+// Shown until the server sends its live list (matches the main server's list).
 const DEFAULT_BANNED: BannedItem[] = [
   { name: 'Ender Pearl', reason: 'Ender Pearls are disabled for competitive tournament balance', alternative: 'None / Standard Movement' },
   { name: 'Wind Charge', reason: 'Wind Charges are disabled for competitive tournament balance', alternative: 'None / Standard Movement' },
+  { name: 'Trident', reason: 'Not allowed in the tournament', alternative: '' },
+  { name: 'Mace', reason: 'Not allowed in the tournament', alternative: '' },
+  { name: 'Spears', reason: 'Not allowed in the tournament', alternative: '' },
+  { name: 'Enchanted Golden Apple', reason: 'Not allowed in the tournament', alternative: '' },
 ];
 
 interface ServerRule {
