@@ -23,7 +23,7 @@ export const SEASON2_TIERS: Record<Season2Tier, string[]> = {
  */
 export const SEASON2_SUBS: string[] = [
   'AuroraTiles', 'Vryqs', 'tqqm_', 'Z3erks',
-  'Koradl', 'Mistizy', 'AmeerSabti', 'Isthistoast',
+  'Koradl', 'Mistizy', 'AmeerSabti', 'Isthistoast', 'ex1l_',
 ];
 
 /** A tier that's still being revealed one player at a time (shows a "more coming" slot). */
