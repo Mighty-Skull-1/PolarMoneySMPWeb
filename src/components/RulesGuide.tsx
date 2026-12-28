@@ -22,7 +22,7 @@ interface ServerRule {
 
 // Keep in sync with the "Server Rules" list in public/guide.html.
 const SERVER_RULES: ServerRule[] = [
-  { title: 'No unfair advantages', detail: "No health indicators, player glow or outline mods, player trackers, minimaps, world maps, Freecam, X-ray packs, X-ray mods or hacked clients. If you're unsure whether a mod is allowed, ask an admin before you launch your game with it. Using a mod that isn't approved gets a fine." },
+  { title: 'No unfair advantages', detail: "No health indicators, player glow or outline mods, player trackers, minimaps, world maps, replay mods, Freecam, X-ray packs, X-ray mods or hacked clients. If you're unsure whether a mod is allowed, ask an admin before you launch your game with it. Using a mod that isn't approved gets a fine." },
   { title: 'No stream sniping', detail: 'Stream sniping is strictly not allowed. Take this rule seriously. Suspected cases may be reviewed.' },
   { title: 'No TNT traps', detail: 'TNT traps are not allowed. Use common sense in PvP. No loopholing or exploiting game mechanics.' },
   { title: 'No targeting teams', detail: "You can't go after one other team on purpose. Don't try to loophole this rule." },

@@ -16,6 +16,7 @@ export const BANNED_MODS: BannedEntry[] = [
   { name: 'Health indicators', detail: "Anything that shows another player's health. Jade and WTHIT count too." },
   { name: 'Player glow and outlines', detail: 'OuterLayerGlow, Player Highlighter, Entity Outliner, or any mod or pack that makes players glow or stand out.' },
   { name: 'Player trackers', detail: 'Anything that shows where other players are or who is nearby.' },
+  { name: 'Replay mods', detail: 'Replay Mod, Flashback and any other mod that records the game to watch back with a free camera.' },
   { name: 'Freecam', detail: 'Any mod that moves your camera away from your player.' },
   { name: 'X-ray mods and packs', detail: 'Any mod or texture pack that lets you see through blocks.' },
   { name: 'Hacked clients', detail: 'All of them.' },
