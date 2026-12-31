@@ -90,7 +90,7 @@ export const BiddingCountdown: React.FC = () => {
       {!isBid && (
         <div className="relative mt-6 text-left">
           <p className="text-center text-[11px] font-bold tracking-[0.25em] uppercase text-slate-400">Season 2 schedule</p>
-          <ol className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <ol className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
             {SEASON2_SCHEDULE.map((d) => (
               <li
                 key={d.label}
